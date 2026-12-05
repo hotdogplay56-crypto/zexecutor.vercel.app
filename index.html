@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1c">
+  <title>Z EXECUTOR V20 — Get Key</title>
+  <style>
+    :root { color-scheme: dark; --purple:#9d52ff; --bg:#0c0a13; --panel:#171322; --muted:#aaa0bc; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:22px;
+      background: radial-gradient(ellipse at 50% 0%, #382052 0%, #100b1c 48%, #08070d 100%);
+      color:#f7f2ff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    .card {
+      width:min(100%, 440px); padding:30px 24px; text-align:center;
+      background:linear-gradient(160deg, #1d1730, #100d19);
+      border:1px solid #7040a8; border-radius:22px;
+      box-shadow:0 20px 80px #0009, 0 0 35px #9d52ff20;
+    }
+    .logo {
+      width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;
+      border-radius:16px;background:linear-gradient(135deg,#bd83ff,#7832d4);
+      font-size:32px;font-weight:900;box-shadow:0 0 28px #9d52ff55;
+    }
+    h1 { margin:0; font-size:25px; letter-spacing:1.5px; }
+    .version { color:var(--muted); font-size:11px; letter-spacing:2px; margin-top:6px; }
+    h2 { margin:30px 0 8px; color:#cba8ff; font-size:17px; letter-spacing:1px; }
+    p { color:var(--muted); line-height:1.55; font-size:14px; }
+    .timer { font-size:54px; font-weight:800; margin:22px 0 14px; color:#d5b7ff; font-variant-numeric:tabular-nums; }
+    .track { height:8px; background:#342747; border-radius:99px; overflow:hidden; }
+    .bar { height:100%; width:0%; background:linear-gradient(90deg,#7832d4,#c18aff); transition:width .2s linear; }
+    button {
+      width:100%; border:0; border-radius:12px; padding:15px 18px; margin-top:18px;
+      background:linear-gradient(100deg,#873ce0,#ad68ff); color:white; font-weight:800;
+      letter-spacing:.7px; font-size:13px; cursor:pointer;
+    }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .keybox {
+      display:none; margin-top:20px; padding:16px; border:1px solid #67418d;
+      border-radius:13px; background:#0d0a15;
+    }
+    .key { font-size:22px; font-weight:800; letter-spacing:1px; color:#d6b5ff; margin:8px 0; }
+    .small { font-size:11px; color:#817791; margin-top:20px; }
+    .status { min-height:22px; color:#cdb4ef; font-size:13px; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">Z</div>
+    <h1>Z EXECUTOR</h1>
+    <div class="version">V20 · KEY ACCESS</div>
+    <h2>GET YOUR ACCESS KEY</h2>
+    <p>Wait for the countdown to finish, then reveal and copy your key.</p>
+    <div class="timer" id="timer" aria-live="polite">10</div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <button id="start">START COUNTDOWN</button>
+    <div class="status" id="status">Ready when you are.</div>
+    <section class="keybox" id="keybox">
+      <p>Your access key</p>
+      <div class="key" id="key">Exploiting</div>
+      <button id="copy">COPY KEY</button>
+      <div class="status" id="copyStatus"></div>
+    </section>
+    <div class="small">Fan-made access page · Not affiliated with Roblox</div>
+  </main>
+  <script>
+    const start = document.getElementById('start');
+    const timer = document.getElementById('timer');
+    const bar = document.getElementById('bar');
+    const status = document.getElementById('status');
+    const keybox = document.getElementById('keybox');
+    let remaining = 10;
+    let interval = null;
+
+    start.addEventListener('click', () => {
+      if (interval || remaining === 0) return;
+      start.disabled = true;
+      start.textContent = 'PLEASE WAIT...';
+      status.textContent = 'Your key will appear when the countdown ends.';
+      interval = setInterval(() => {
+        remaining -= 1;
+        timer.textContent = String(remaining);
+        bar.style.width = `${(10 - remaining) * 10}%`;
+        if (remaining <= 0) {
+          clearInterval(interval);
+          interval = null;
+          status.textContent = 'Countdown complete. Your key is ready!';
+          start.textContent = 'KEY UNLOCKED';
+          keybox.style.display = 'block';
+        }
+      }, 1000);
+    });
+
+    document.getElementById('copy').addEventListener('click', async () => {
+      const copyStatus = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText('Exploiting');
+        copyStatus.textContent = 'Key copied!';
+      } catch {
+        copyStatus.textContent = 'Copy is unavailable here. Select the key text and copy it.';
+      }
+    });
+  </script>
+</body>
+</html>
